@@ -1,0 +1,17 @@
+{
+  "name": "the_yashinsights-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio engineered with enterprise system design architecture",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "node --loader ts-node/esm tests/lruCache.test.ts && node --loader ts-node/esm tests/tokenBucket.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/ --ext .ts"
+  },
+  "keywords": ["portfolio", "system-design", "architecture", "typescript"],
+  "author": "K. Yaswanth Reddy",
+  "license": "MIT"
+}
