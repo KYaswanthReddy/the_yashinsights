@@ -1,0 +1,23 @@
+[
+  {
+    "year": "2024 - Present",
+    "role": "Systems & AI Engineer",
+    "organization": "Independent Research & Projects",
+    "description": "Architecting resilient distributed services, LLM orchestration pipelines, and scalable cloud edge backends.",
+    "highlights": [
+      "Designed low-latency ingestion queues with guaranteed delivery semantics",
+      "Built resilient caching abstractions reducing p99 response times by 60%",
+      "Implemented automated CI/CD and deployment validation suites"
+    ]
+  },
+  {
+    "year": "2023 - 2024",
+    "role": "Software Engineering Focus",
+    "organization": "Project Development",
+    "description": "Engineered full-stack platforms with modular architectures and database indexing strategies.",
+    "highlights": [
+      "Developed secure authentication middleware and rate limiters",
+      "Streamlined component libraries using atomic design principles"
+    ]
+  }
+]
