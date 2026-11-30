@@ -1,0 +1,11 @@
+[
+  { "name": "System Architecture", "category": "Distributed Systems", "level": "Expert" },
+  { "name": "Microservices", "category": "Distributed Systems", "level": "Expert" },
+  { "name": "Kafka / Event Streams", "category": "Distributed Systems", "level": "Advanced" },
+  { "name": "Docker & Containers", "category": "Cloud & DevOps", "level": "Expert" },
+  { "name": "CI/CD & GitHub Actions", "category": "Cloud & DevOps", "level": "Advanced" },
+  { "name": "TypeScript / JavaScript", "category": "Frontend Engineering", "level": "Expert" },
+  { "name": "Modern Web Components", "category": "Frontend Engineering", "level": "Advanced" },
+  { "name": "PostgreSQL", "category": "Databases", "level": "Advanced" },
+  { "name": "Redis / Edge Caching", "category": "Databases", "level": "Expert" }
+]
