@@ -33,3 +33,11 @@ Welcome to my portfolio repository! This project is being architected and built 
 - [Caching & Performance Strategy](docs/architecture/caching-and-performance.md)
 - [Security Guidelines](docs/architecture/security.md)
 - [Deployment & Infrastructure](docs/deployment/infrastructure.md)
+
+## 🌐 Run the Portfolio Website Locally
+
+```bash
+npm run dev
+```
+
+Then open `http://localhost:3000` in your browser.

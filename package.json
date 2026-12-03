@@ -9,9 +9,16 @@
     "start": "node dist/index.js",
     "test": "node --loader ts-node/esm tests/lruCache.test.ts && node --loader ts-node/esm tests/tokenBucket.test.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src/ --ext .ts"
+    "lint": "eslint src/ --ext .ts",
+    "dev": "node server.mjs",
+    "serve": "node server.mjs"
   },
-  "keywords": ["portfolio", "system-design", "architecture", "typescript"],
+  "keywords": [
+    "portfolio",
+    "system-design",
+    "architecture",
+    "typescript"
+  ],
   "author": "K. Yaswanth Reddy",
   "license": "MIT"
 }
