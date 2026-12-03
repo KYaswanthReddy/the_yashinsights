@@ -13,9 +13,35 @@
   <link rel="stylesheet" href="./src/styles/components.css" />
 </head>
 <body>
-  <!-- HEADER_MOUNT -->
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>yashinsights.sys</span>
+      </a>
+      <div class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#telemetry">Telemetry</a>
+        <a href="#contact">Contact</a>
+        <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle color theme">☀️</button>
+      </div>
+    </nav>
+  </header>
   <main class="app-container">
-    <!-- HERO_MOUNT -->
+    <section class="hero-section" id="hero">
+      <span class="eyebrow">System Design Architecture Portfolio</span>
+      <h1 class="hero-title">K. Yaswanth Reddy — Architecting Resilient, High-Throughput Systems</h1>
+      <p class="hero-subtitle">
+        Designed with decoupled layers, in-memory LRU caching, token-bucket rate limiting, circuit breakers, and unidirectional state flow.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Systems</a>
+        <a href="#architecture" class="btn btn-secondary">View Blueprint</a>
+      </div>
+    </section>
     <!-- ARCHITECTURE_MOUNT -->
     <!-- PROJECTS_MOUNT -->
     <!-- SKILLS_MOUNT -->
