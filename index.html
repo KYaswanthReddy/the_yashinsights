@@ -68,9 +68,45 @@
         </div>
       </div>
     </section>
-    <!-- PROJECTS_MOUNT -->
-    <!-- SKILLS_MOUNT -->
-    <!-- EXPERIENCE_MOUNT -->
+    <section class="section-block" id="projects">
+      <div class="section-header">
+        <div>
+          <h2>Featured Systems & Projects</h2>
+          <p class="section-desc">Filter by engineering domain or click any card to inspect its architecture diagram.</p>
+        </div>
+      </div>
+      <div class="search-filter-bar" role="search">
+        <input id="project-search" type="search" class="search-input" placeholder="Search architectures, technologies, or metrics..." aria-label="Search portfolio projects" />
+        <div id="category-pills" class="category-pills">
+          <button class="filter-pill active" data-category="all">all</button>
+          <button class="filter-pill" data-category="frontend">frontend</button>
+          <button class="filter-pill" data-category="backend">backend</button>
+          <button class="filter-pill" data-category="infrastructure">infrastructure</button>
+          <button class="filter-pill" data-category="database">database</button>
+        </div>
+      </div>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <section class="section-block" id="skills">
+      <div class="section-header">
+        <div>
+          <h2>Engineering Capabilities</h2>
+          <p class="section-desc">Core competencies across distributed systems, cloud infrastructure, and UI architecture.</p>
+        </div>
+      </div>
+      <div id="skills-mount"></div>
+    </section>
+
+    <section class="section-block" id="experience">
+      <div class="section-header">
+        <div>
+          <h2>Engineering Timeline</h2>
+          <p class="section-desc">Architectural milestones and systems engineering journey.</p>
+        </div>
+      </div>
+      <div id="experience-mount"></div>
+    </section>
     <!-- TELEMETRY_MOUNT -->
     <!-- CONTACT_MOUNT -->
   </main>
