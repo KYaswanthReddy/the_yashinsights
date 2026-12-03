@@ -42,7 +42,32 @@
         <a href="#architecture" class="btn btn-secondary">View Blueprint</a>
       </div>
     </section>
-    <!-- ARCHITECTURE_MOUNT -->
+    <section class="section-block" id="architecture">
+      <div class="section-header">
+        <div>
+          <h2>System Design Blueprint</h2>
+          <p class="section-desc">Layered client architecture engineered for low latency, fault tolerance, and clean boundaries.</p>
+        </div>
+      </div>
+      <div class="arch-pipeline">
+        <div class="arch-node">
+          <h3>01. Presentation</h3>
+          <p>Modular HTML/CSS components driven by unidirectional store snapshots.</p>
+        </div>
+        <div class="arch-node">
+          <h3>02. Event Bus</h3>
+          <p>Typed publish-subscribe messaging decoupling user actions from services.</p>
+        </div>
+        <div class="arch-node">
+          <h3>03. Service Layer</h3>
+          <p>Catalog, telemetry, and contact orchestrators guarded by rate limiters.</p>
+        </div>
+        <div class="arch-node">
+          <h3>04. Cache & Resilience</h3>
+          <p>In-memory LRU cache with TTL plus circuit breaker and exponential backoff.</p>
+        </div>
+      </div>
+    </section>
     <!-- PROJECTS_MOUNT -->
     <!-- SKILLS_MOUNT -->
     <!-- EXPERIENCE_MOUNT -->
