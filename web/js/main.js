@@ -1,0 +1,42 @@
+import { initThemeToggle } from './theme.js';
+import { initProjectsSection } from './projects.js';
+import { createModalController } from './modal.js';
+import { initProfileSections } from './profile.js';
+import { initTelemetryDashboard } from './telemetry.js';
+import { initContactForm } from './contact.js';
+
+async function bootstrapPortfolio() {
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  initThemeToggle(document.getElementById('theme-toggle-btn'));
+
+  const modal = createModalController(
+    document.getElementById('arch-modal'),
+    document.getElementById('modal-title'),
+    document.getElementById('modal-desc'),
+    document.getElementById('modal-diagram'),
+    document.getElementById('modal-close-btn')
+  );
+
+  await Promise.all([
+    initProjectsSection({
+      gridEl: document.getElementById('projects-grid'),
+      searchEl: document.getElementById('project-search'),
+      pillsEl: document.getElementById('category-pills'),
+      onInspect: (project) => modal.open(project),
+    }),
+    initProfileSections(
+      document.getElementById('skills-mount'),
+      document.getElementById('experience-mount')
+    ),
+  ]);
+
+  initTelemetryDashboard(document.getElementById('telemetry-mount'));
+  initContactForm(
+    document.getElementById('contact-form'),
+    document.getElementById('toast-container')
+  );
+}
+
+bootstrapPortfolio().catch((err) => console.error('[Portfolio] Bootstrap failed:', err));
