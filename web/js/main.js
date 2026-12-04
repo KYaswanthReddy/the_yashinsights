@@ -4,12 +4,14 @@ import { createModalController } from './modal.js';
 import { initProfileSections } from './profile.js';
 import { initTelemetryDashboard } from './telemetry.js';
 import { initContactForm } from './contact.js';
+import { initCommandPalette } from './commandPalette.js';
 
 async function bootstrapPortfolio() {
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   initThemeToggle(document.getElementById('theme-toggle-btn'));
+  initCommandPalette(document.getElementById('command-palette'));
 
   const modal = createModalController(
     document.getElementById('arch-modal'),
