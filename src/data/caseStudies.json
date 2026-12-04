@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "scalable-portfolio",
+    "bottleneck": "Repeated JSON fetches and layout thrashing on filter interactions.",
+    "solution": "In-memory BrowserLRUCache with TTL expiration and 150ms debounced search.",
+    "tradeoffs": "Client memory stays bounded at 30 entries; eventual consistency within 5-minute TTL."
+  },
+  {
+    "slug": "event-pipeline",
+    "bottleneck": "Consumer lag spikes during bursty upstream ingestion.",
+    "solution": "Partitioned consumer groups with idempotency keys and dead-letter queues.",
+    "tradeoffs": "Higher operational complexity in exchange for at-least-once delivery guarantees."
+  },
+  {
+    "slug": "edge-rate-limiter",
+    "bottleneck": "Centralized Redis round-trips adding latency on every edge request.",
+    "solution": "Atomic Lua token-bucket scripts at regional edge POPs with circuit-breaker fallback.",
+    "tradeoffs": "Sub-5ms latency at the edge with slight burst tolerance during cross-region sync."
+  },
+  {
+    "slug": "observability-store",
+    "bottleneck": "High-cardinality trace queries scanning full raw span tables.",
+    "solution": "Write-ahead log ingestion with pre-aggregated rollup tables and TraceContext propagation.",
+    "tradeoffs": "Increased storage write amplification in exchange for sub-30ms dashboard queries."
+  }
+]
