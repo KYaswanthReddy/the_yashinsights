@@ -41,3 +41,13 @@ npm run dev
 ```
 
 Then open `http://localhost:3000` in your browser.
+
+### Verification & Interactive Features
+
+- **Capacity Estimator**: Live QPS, bandwidth, and p95 latency calculator (`web/js/estimator.js`).
+- **Quick Command Palette**: Press `Ctrl/Cmd + K` (or click `⌘K`) to filter and jump across sections.
+- **Run Checks & Tests**:
+  ```bash
+  npm run check
+  npm run test:web
+  ```
