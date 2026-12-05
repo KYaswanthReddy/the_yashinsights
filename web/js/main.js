@@ -8,6 +8,7 @@ import { initCommandPalette } from './commandPalette.js';
 import { clientAnalytics } from './analytics.js';
 import { initScrollSpy } from './scrollspy.js';
 import { initCapacityEstimator } from './estimator.js';
+import { initScrollTopButton } from './scrollTop.js';
 
 async function bootstrapPortfolio() {
   const yearEl = document.getElementById('footer-year');
@@ -15,6 +16,7 @@ async function bootstrapPortfolio() {
 
   initThemeToggle(document.getElementById('theme-toggle-btn'));
   initScrollSpy();
+  initScrollTopButton(document.getElementById('scroll-top-btn'));
   initCommandPalette(document.getElementById('command-palette'), document.getElementById('palette-trigger-btn'));
 
   const modal = createModalController(
