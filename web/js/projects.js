@@ -39,7 +39,7 @@ export function renderProjectsList(container, projects, onInspect) {
   });
 }
 
-export async function initProjectsSection({ gridEl, searchEl, pillsEl, onInspect }) {
+export async function initProjectsSection({ gridEl, countEl, searchEl, pillsEl, onInspect }) {
   const allProjects = await fetchCachedJson('./src/data/projects.json');
   let activeCategory = 'all';
   let query = '';
@@ -58,6 +58,7 @@ export async function initProjectsSection({ gridEl, searchEl, pillsEl, onInspect
         p.tags.some((t) => t.name.toLowerCase().includes(q));
       return catMatch && queryMatch;
     });
+    if (countEl) countEl.textContent = `Showing ${filtered.length} of ${allProjects.length} architectures`;
     renderProjectsList(gridEl, filtered, onInspect);
   };
 

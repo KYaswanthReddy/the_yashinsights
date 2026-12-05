@@ -30,6 +30,7 @@ async function bootstrapPortfolio() {
   await Promise.all([
     initProjectsSection({
       gridEl: document.getElementById('projects-grid'),
+      countEl: document.getElementById('projects-count'),
       searchEl: document.getElementById('project-search'),
       pillsEl: document.getElementById('category-pills'),
       onInspect: (project) => { clientAnalytics.track('project_inspected', { slug: project.slug }); modal.open(project); },
