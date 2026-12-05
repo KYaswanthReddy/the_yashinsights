@@ -13,6 +13,7 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
 };
 
@@ -37,7 +38,10 @@ const server = http.createServer(async (req, res) => {
   try {
     const content = await fs.readFile(resolved);
     const ext = path.extname(resolved);
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=300',
+    });
     res.end(content);
   } catch {
     res.writeHead(404);
