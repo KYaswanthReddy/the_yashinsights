@@ -525,3 +525,29 @@
   color: var(--accent-cyan);
   font-weight: 600;
 }
+
+.estimator-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.estimator-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.estimator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.estimator-field input[type="range"] {
+  accent-color: var(--accent-cyan);
+}
