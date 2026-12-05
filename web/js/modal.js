@@ -1,4 +1,15 @@
+import { fetchCachedJson } from './cache.js';
+
 export function createModalController(modalEl, titleEl, descEl, diagramEl, closeBtn) {
+  let caseStudiesPromise = null;
+
+  const getCaseStudies = () => {
+    if (!caseStudiesPromise) {
+      caseStudiesPromise = fetchCachedJson('./src/data/caseStudies.json').catch(() => []);
+    }
+    return caseStudiesPromise;
+  };
+
   const close = () => modalEl.classList.remove('open');
 
   closeBtn?.addEventListener('click', close);
@@ -10,18 +21,34 @@ export function createModalController(modalEl, titleEl, descEl, diagramEl, close
   });
 
   return {
-    open(project) {
+    async open(project) {
       titleEl.textContent = `${project.title} — System Blueprint`;
       descEl.textContent = project.architectureDescription;
+
+      const studies = await getCaseStudies();
+      const study = studies.find((s) => s.slug === project.slug);
       const tags = project.tags.map((t) => t.name).join(' | ');
-      diagramEl.textContent = [
+
+      const lines = [
         `[Client] ---> [Edge Cache / Gateway]`,
         `                   |`,
         `                   v`,
         `       [${project.title}]`,
         `       Stack: ${tags}`,
         `       Throughput: ${project.metrics?.throughput || 'N/A'} | Latency: ${project.metrics?.latency || 'N/A'}`,
-      ].join('\n');
+      ];
+
+      if (study) {
+        lines.push(
+          ``,
+          `--- Architectural Trade-offs ---`,
+          `Bottleneck : ${study.bottleneck}`,
+          `Solution   : ${study.solution}`,
+          `Trade-off  : ${study.tradeoffs}`
+        );
+      }
+
+      diagramEl.textContent = lines.join('\n');
       modalEl.classList.add('open');
     },
     close,
