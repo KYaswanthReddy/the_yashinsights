@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/ --ext .ts",
     "dev": "node server.mjs",
-    "serve": "node server.mjs"
+    "serve": "node server.mjs",
+    "test:web": "node tests/webCache.test.mjs && node tests/webContact.test.mjs",
+    "check": "node --check server.mjs web/js/*.js"
   },
   "keywords": [
     "portfolio",
