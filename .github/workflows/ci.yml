@@ -11,7 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Environment
-        run: echo "Environment ready for validation"
-      - name: Verification
-        run: echo "Codebase structure validated successfully"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax Check
+        run: npm run check
+      - name: Run Web & Server Tests
+        run: npm run test:web
