@@ -510,3 +510,13 @@
   display: flex;
   gap: 1.25rem;
 }
+
+.modal-body p {
+  color: var(--text-secondary);
+  margin-top: 0;
+}
+
+.mermaid-diagram {
+  border: 1px solid var(--border-subtle);
+  line-height: 1.5;
+}
