@@ -9,6 +9,7 @@ import { clientAnalytics } from './analytics.js';
 import { initScrollSpy } from './scrollspy.js';
 import { initCapacityEstimator } from './estimator.js';
 import { initScrollTopButton } from './scrollTop.js';
+import { initPrinciplesSection } from './principles.js';
 
 async function bootstrapPortfolio() {
   const yearEl = document.getElementById('footer-year');
@@ -35,6 +36,7 @@ async function bootstrapPortfolio() {
       pillsEl: document.getElementById('category-pills'),
       onInspect: (project) => { clientAnalytics.track('project_inspected', { slug: project.slug }); modal.open(project); },
     }),
+    initPrinciplesSection(document.getElementById('principles-mount')),
     initProfileSections(
       document.getElementById('skills-mount'),
       document.getElementById('experience-mount')
