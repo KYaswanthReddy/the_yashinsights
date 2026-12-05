@@ -7,6 +7,7 @@ import { initContactForm } from './contact.js';
 import { initCommandPalette } from './commandPalette.js';
 import { clientAnalytics } from './analytics.js';
 import { initScrollSpy } from './scrollspy.js';
+import { initCapacityEstimator } from './estimator.js';
 
 async function bootstrapPortfolio() {
   const yearEl = document.getElementById('footer-year');
@@ -38,6 +39,7 @@ async function bootstrapPortfolio() {
   ]);
 
   clientAnalytics.track('portfolio_bootstrapped');
+  initCapacityEstimator(document.getElementById('estimator-mount'));
   initTelemetryDashboard(document.getElementById('telemetry-mount'));
   initContactForm(
     document.getElementById('contact-form'),
