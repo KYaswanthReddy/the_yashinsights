@@ -10,6 +10,17 @@ export function createModalController(modalEl, titleEl, descEl, diagramEl, close
     return caseStudiesPromise;
   };
 
+  const copyBtn = modalEl?.querySelector('#modal-copy-btn');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard?.writeText(diagramEl.textContent || '');
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Blueprint'; }, 1500);
+    } catch {
+      copyBtn.textContent = 'Copy Failed';
+    }
+  });
+
   const close = () => modalEl.classList.remove('open');
 
   closeBtn?.addEventListener('click', close);
