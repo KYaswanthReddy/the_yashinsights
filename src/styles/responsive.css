@@ -59,3 +59,14 @@
   outline: 2px solid var(--accent-cyan);
   outline-offset: 2px;
 }
+
+.palette-search {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
