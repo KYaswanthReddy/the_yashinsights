@@ -12,7 +12,7 @@
     "lint": "eslint src/ --ext .ts",
     "dev": "node server.mjs",
     "serve": "node server.mjs",
-    "test:web": "node tests/webCache.test.mjs && node tests/webContact.test.mjs",
+    "test:web": "node tests/webCache.test.mjs && node tests/webContact.test.mjs && node tests/webEstimator.test.mjs && node tests/webAnalytics.test.mjs && node tests/server.test.mjs",
     "check": "node --check server.mjs web/js/*.js"
   },
   "keywords": [
