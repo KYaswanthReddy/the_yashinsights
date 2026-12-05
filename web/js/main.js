@@ -12,7 +12,7 @@ async function bootstrapPortfolio() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   initThemeToggle(document.getElementById('theme-toggle-btn'));
-  initCommandPalette(document.getElementById('command-palette'));
+  initCommandPalette(document.getElementById('command-palette'), document.getElementById('palette-trigger-btn'));
 
   const modal = createModalController(
     document.getElementById('arch-modal'),

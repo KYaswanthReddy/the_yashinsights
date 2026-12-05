@@ -1,4 +1,4 @@
-export function initCommandPalette(paletteEl) {
+export function initCommandPalette(paletteEl, triggerBtn) {
   if (!paletteEl) return;
 
   const links = [
@@ -26,6 +26,7 @@ export function initCommandPalette(paletteEl) {
 
   const close = () => paletteEl.classList.remove('open');
   const open = () => paletteEl.classList.add('open');
+  triggerBtn?.addEventListener('click', open);
 
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
