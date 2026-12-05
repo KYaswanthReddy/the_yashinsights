@@ -5,6 +5,7 @@ import { initProfileSections } from './profile.js';
 import { initTelemetryDashboard } from './telemetry.js';
 import { initContactForm } from './contact.js';
 import { initCommandPalette } from './commandPalette.js';
+import { clientAnalytics } from './analytics.js';
 
 async function bootstrapPortfolio() {
   const yearEl = document.getElementById('footer-year');
@@ -26,7 +27,7 @@ async function bootstrapPortfolio() {
       gridEl: document.getElementById('projects-grid'),
       searchEl: document.getElementById('project-search'),
       pillsEl: document.getElementById('category-pills'),
-      onInspect: (project) => modal.open(project),
+      onInspect: (project) => { clientAnalytics.track('project_inspected', { slug: project.slug }); modal.open(project); },
     }),
     initProfileSections(
       document.getElementById('skills-mount'),
@@ -34,6 +35,7 @@ async function bootstrapPortfolio() {
     ),
   ]);
 
+  clientAnalytics.track('portfolio_bootstrapped');
   initTelemetryDashboard(document.getElementById('telemetry-mount'));
   initContactForm(
     document.getElementById('contact-form'),
