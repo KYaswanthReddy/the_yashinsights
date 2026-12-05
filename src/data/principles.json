@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Bounded Memory & TTL",
+    "detail": "Client caches cap entries with LRU eviction and 5-minute TTL expiration."
+  },
+  {
+    "title": "Fail-Fast Resilience",
+    "detail": "Circuit breakers and token-bucket rate limiters isolate cascading failures."
+  },
+  {
+    "title": "Unidirectional Flow",
+    "detail": "State updates propagate predictably via typed events and pure renderers."
+  },
+  {
+    "title": "Zero-Bloat Delivery",
+    "detail": "Native ES modules, CSS custom properties, and zero external runtime dependencies."
+  }
+]
