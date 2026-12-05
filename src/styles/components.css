@@ -520,3 +520,8 @@
   border: 1px solid var(--border-subtle);
   line-height: 1.5;
 }
+
+.nav-links a.active-nav {
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
